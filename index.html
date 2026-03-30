@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>✨ Will you be my Girlfriend? ✨ | A Dreamy Confession</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', 'Segoe UI', 'Playfair Display', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* ========== LAYER BACKGROUND YANG SANGAT CANTIK ========== */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, #fff0f5, #ffe0f0, #ffd0e8, #e6c0e8, #c9b0e0, #a0b0e0);
+            background-size: 200% 200%;
+            animation: slowGradientShift 22s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes slowGradientShift {
+            0% { background-position: 0% 20%; }
+            50% { background-position: 100% 80%; }
+            100% { background-position: 0% 20%; }
+        }
+
+        /* Soft glowing lights */
+        .glow-light {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glow-1 { width: 500px; height: 500px; background: #ffb7d2; top: -100px; left: -100px; animation: floatGlow 14s infinite alternate; }
+        .glow-2 { width: 600px; height: 600px; background: #c5a3ff; bottom: -150px; right: -100px; animation: floatGlow 18s infinite alternate-reverse; }
+        .glow-3 { width: 400px; height: 400px; background: #ffd5a3; top: 50%; left: 60%; animation: floatGlow 12s infinite alternate; }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(40px, -40px) scale(1.2); opacity: 0.7; }
+        }
+
+        /* Bokeh */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,240,220,0.5), rgba(255,200,220,0.2));
+            pointer-events: none;
+            animation: floatBokeh 10s infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes floatBokeh {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(20px, -30px) scale(1.2); opacity: 0.7; }
+        }
+
+        /* Sparkle stars */
+        .star-twinkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 10px;
+            animation: twinkleStar 3s infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Falling hearts & stars */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: fallParticle linear forwards;
+            z-index: 2;
+        }
+
+        @keyframes fallParticle {
+            0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Parallax container */
+        .parallax-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 110%;
+            height: 110%;
+            pointer-events: none;
+            z-index: 2;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 1.8rem;
+            z-index: 20;
+        }
+
+        /* Glass card premium */
+        .glass-card {
+            background: rgba(255, 248, 250, 0.3);
+            backdrop-filter: blur(16px);
+            border-radius: 64px;
+            padding: 2rem 1.8rem 2.2rem;
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            animation: fadeScale 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255,255,240,0.6);
+        }
+
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: scale(0.94); backdrop-filter: blur(0); }
+            100% { opacity: 1; transform: scale(1); backdrop-filter: blur(16px); }
+        }
+
+        /* Title */
+        .main-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e85d8f, #c94f7c, #b55b9a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .subtext {
+            font-size: 0.95rem;
+            color: #b97c8e;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* FULL BODY CHARACTER */
+        .character-fullbody {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem 0 1.5rem;
+            position: relative;
+        }
+
+        .animal-card {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            filter: drop-shadow(0 12px 18px rgba(0,0,0,0.15));
+        }
+
+        .animal-img {
+            width: 180px;
+            height: auto;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        /* efek blush & hati */
+        .blush-effect {
+            position: absolute;
+            font-size: 28px;
+            left: 50%;
+            top: 35%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUpHeart 0.8s forwards;
+        }
+
+        @keyframes floatUpHeart {
+            0% { transform: scale(0.2) translateY(0); opacity: 1; }
+            100% { transform: scale(1) translateY(-60px); opacity: 0; }
+        }
+
+        /* Button */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0 0.5rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            padding: 12px 34px;
+            border-radius: 80px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff8ab3, #ff5f8e);
+            color: white;
+            box-shadow: 0 12px 22px #ff6d9e99;
+        }
+
+        .btn-no {
+            background: rgba(255, 230, 230, 0.9);
+            color: #b97c8c;
+            backdrop-filter: blur(4px);
+        }
+
+        .glow-intense {
+            box-shadow: 0 0 20px 10px #ff98bb, 0 12px 28px #ff7ea3 !important;
+        }
+
+        /* Result romantic scene */
+        .result-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1.8rem;
+            animation: fadeInResult 0.9s ease;
+        }
+
+        .romantic-card {
+            background: rgba(20, 15, 35, 0.55);
+            backdrop-filter: blur(20px);
+            border-radius: 64px;
+            padding: 2.5rem 1.8rem;
+            text-align: center;
+            border: 1px solid rgba(255,200,220,0.5);
+        }
+
+        .big-yay {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffb8d0, #ff86ae);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            color: #ffeef4;
+            font-weight: 500;
+        }
+
+        @media (max-width: 580px) {
+            .animal-img { width: 130px; }
+            .main-title { font-size: 1.7rem; }
+            .btn { font-size: 1rem; padding: 10px 24px; }
+            .big-yay { font-size: 2.5rem; }
+            .typing-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="glow-light glow-1"></div>
+    <div class="glow-light glow-2"></div>
+    <div class="glow-light glow-3"></div>
+    <div class="parallax-layer" id="parallaxLayer"></div>
+    <div id="bokehContainer"></div>
+    <div id="starContainer"></div>
+    <div id="appRoot"></div>
+
+    <script>
+        // ========== 1. Buat efek bokeh + stars ==========
+        function createBokeh() {
+            const container = document.getElementById('bokehContainer');
+            for (let i = 0; i < 28; i++) {
+                const b = document.createElement('div');
+                b.classList.add('bokeh');
+                let size = 30 + Math.random() * 140;
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                b.style.left = Math.random() * 100 + '%';
+                b.style.top = Math.random() * 100 + '%';
+                b.style.animationDuration = 6 + Math.random() * 14 + 's';
+                b.style.animationDelay = Math.random() * 5 + 's';
+                b.style.opacity = 0.2 + Math.random() * 0.4;
+                container.appendChild(b);
+            }
+        }
+        createBokeh();
+
+        function createStars() {
+            const starContainer = document.getElementById('starContainer');
+            for (let i = 0; i < 70; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star-twinkle');
+                star.innerHTML = ['✨', '⭐', '🌟', '💫'][Math.floor(Math.random() * 4)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = 10 + Math.random() * 14 + 'px';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = 2 + Math.random() * 3 + 's';
+                starContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Partikel jatuh (❤️✨)
+        let fallInterval;
+        function startFallingParticles() {
+            if (fallInterval) clearInterval(fallInterval);
+            fallInterval = setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                const type = Math.random() > 0.6 ? '❤️' : (Math.random() > 0.5 ? '💖' : '✨');
+                particle.innerHTML = type;
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.fontSize = 14 + Math.random() * 26 + 'px';
+                particle.style.animationDuration = 3 + Math.random() * 4 + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 4500);
+            }, 500);
+        }
+
+        // Parallax
+        document.addEventListener('mousemove', (e) => {
+            const layer = document.getElementById('parallaxLayer');
+            if (layer) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 14;
+                const y = (e.clientY / window.innerHeight - 0.5) * 8;
+                layer.style.transform = `translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // ========== 2. FULL BODY ANIMAL (PNG berkualitas tinggi dari sumber bebas + fallback) ==========
+        // Kucing full body chibi + kelinci chibi dengan aksesoris imut
+        const catImg = "https://cdn-icons-png.flaticon.com/512/616/616408.png";
+        const rabbitImg = "https://cdn-icons-png.flaticon.com/512/616/616430.png";
+        // gunakan gambar chibi premium dengan atribut alt
+        
+        let currentScene = 'confession';
+        let yesScale = 1;
+        let noApproachCount = 0;
+        let yesButton, noButton;
+        let animalIntervals = [];
+        
+        const root = document.getElementById('appRoot');
+        
+        // Fungsi random action untuk hewan (lompat, spin, malu)
+        function applyRandomAction(animalDiv, animalType) {
+            const img = animalDiv.querySelector('.animal-img');
+            if (!img) return;
+            const rand = Math.random();
+            if (rand < 0.4) { // hop lucu
+                img.style.animation = 'hopAnim 0.35s ease';
+                setTimeout(() => img.style.animation = '', 350);
+                // muncul hati
+                const rect = animalDiv.getBoundingClientRect();
+                for (let i=0; i<2; i++) createHeartAround(rect.left + 40, rect.top + 50);
+            } else if (rand < 0.65) { // muter
+                img.style.transform = 'rotate(6deg)';
+                setTimeout(() => img.style.transform = '', 250);
+            } else if (rand < 0.85) { // malu (pipi merah)
+                const blushSpan = document.createElement('div');
+                blushSpan.className = 'blush-effect';
+                blushSpan.innerHTML = '😳💕';
+                blushSpan.style.opacity = '1';
+                blushSpan.style.animation = 'floatUpHeart 0.6s forwards';
+                animalDiv.appendChild(blushSpan);
+                setTimeout(() => blushSpan.remove(), 700);
+                // tambah efek pipi merah cepat
+                const originalFilter = img.style.filter;
+                img.style.filter = 'drop-shadow(0 0 4px #ff8888)';
+                setTimeout(() => img.style.filter = originalFilter, 500);
+            }
+        }
+        
+        function createHeartAround(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = '22px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        }
+        
+        // idle animation kedip & nafas naik turun
+        function startIdleAnimations() {
+            const animals = document.querySelectorAll('.animal-card');
+            animals.forEach(animal => {
+                const img = animal.querySelector('.animal-img');
+                if (!img) return;
+                // nafas naik turun terus
+                let breathInterval = setInterval(() => {
+                    if (currentScene !== 'confession') return;
+                    img.style.transform = 'scale(1.02) translateY(-3px)';
+                    setTimeout(() => {
+                        if (img) img.style.transform = 'scale(1) translateY(0)';
+                    }, 800);
+                }, 2100);
+                animal.breathTimer = breathInterval;
+                
+                // kedip mata (opacity effect)
+                let blinkInterval = setInterval(() => {
+                    if (currentScene !== 'confession') return;
+                    img.style.opacity = '0.7';
+                    setTimeout(() => { if(img) img.style.opacity = '1'; }, 100);
+                }, 2800);
+                animal.blinkTimer = blinkInterval;
+                animalIntervals.push(breathInterval, blinkInterval);
+            });
+        }
+        
+        function stopIdleAnimations() {
+            const animals = document.querySelectorAll('.animal-card');
+            animals.forEach(animal => {
+                if (animal.breathTimer) clearInterval(animal.breathTimer);
+                if (animal.blinkTimer) clearInterval(animal.blinkTimer);
+            });
+        }
+        
+        // Random action tiap beberapa detik
+        let randomActionInterval;
+        function startRandomActions() {
+            if (randomActionInterval) clearInterval(randomActionInterval);
+            randomActionInterval = setInterval(() => {
+                if (currentScene !== 'confession') return;
+                const animals = document.querySelectorAll('.animal-card');
+                animals.forEach(animal => {
+                    const type = animal.getAttribute('data-type');
+                    applyRandomAction(animal, type);
+                });
+            }, 3400);
+        }
+        
+        // Interaksi Tombol
+        function moveNoSmooth() {
+            if (!noButton || currentScene !== 'confession') return;
+            const area = document.querySelector('.button-group');
+            if (!area) return;
+            const areaRect = area.getBoundingClientRect();
+            const btnRect = noButton.getBoundingClientRect();
+            const maxX = (areaRect.width - btnRect.width) * 0.65;
+            const maxY = (areaRect.height - btnRect.height) * 0.55;
+            let speed = Math.min(1 + noApproachCount * 0.12, 2.3);
+            let randX = (Math.random() - 0.5) * maxX * 1.7 * speed;
+            let randY = (Math.random() - 0.5) * maxY * 1.5 * speed;
+            randX = Math.min(Math.max(randX, -maxX), maxX);
+            randY = Math.min(Math.max(randY, -maxY), maxY);
+            noButton.style.transition = `transform 0.13s cubic-bezier(0.2, 1.1, 0.4, 1)`;
+            noButton.style.transform = `translate(${randX}px, ${randY}px)`;
+        }
+        
+        function enlargeYesAndAnimalHappy() {
+            if (!yesButton) return;
+            yesScale += 0.07;
+            if (yesScale > 2.5) yesScale = 2.5;
+            yesButton.style.transform = `scale(${yesScale})`;
+            yesButton.classList.add('glow-intense');
+            // hewan senang: loncat & hati
+            const animals = document.querySelectorAll('.animal-card');
+            animals.forEach(animal => {
+                const img = animal.querySelector('.animal-img');
+                if (img) {
+                    img.style.animation = 'hopAnim 0.3s ease';
+                    setTimeout(() => img.style.animation = '', 300);
+                    const rect = animal.getBoundingClientRect();
+                    for (let i=0;i<3;i++) {
+                        setTimeout(() => createHeartAround(rect.left + 40, rect.top + 45), i*70);
+                    }
+                }
+                // tambah blush senang
+                const happyBlush = document.createElement('div');
+                happyBlush.className = 'blush-effect';
+                happyBlush.innerHTML = '💗';
+                happyBlush.style.opacity = '1';
+                happyBlush.style.animation = 'floatUpHeart 0.5s forwards';
+                animal.appendChild(happyBlush);
+                setTimeout(() => happyBlush.remove(), 600);
+            });
+        }
+        
+        function onNoApproach(e) {
+            if (currentScene !== 'confession') return;
+            e.preventDefault();
+            noApproachCount++;
+            moveNoSmooth();
+            enlargeYesAndAnimalHappy();
+            // hewan kaget
+            const animals = document.querySelectorAll('.animal-card');
+            animals.forEach(animal => {
+                const img = animal.querySelector('.animal-img');
+                if (img) {
+                    img.style.transform = 'scale(0.95) rotate(-3deg)';
+                    setTimeout(() => img.style.transform = '', 200);
+                }
+            });
+        }
+        
+        // SCENE KEDUA
+        function showRomanticScene() {
+            currentScene = 'result';
+       
